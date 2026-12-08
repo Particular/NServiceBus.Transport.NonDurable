@@ -21,8 +21,10 @@ configuration.UseSerialization<SystemJsonSerializer>().Options(new JsonSerialize
 {
     TypeInfoResolver = TrimmedEndpointJsonContext.Default
 });
-var storageDirectory = Path.Combine(Path.GetTempPath(), "nservicebus-learning-trimmed");
-configuration.UseTransport<LearningTransport>().StorageDirectory(storageDirectory);
+var brokerOpts = new NonDurableBrokerOptions();
+await using var nonDurableBroker = new NonDurableBroker(brokerOpts);
+var transportOpts = new NonDurableTransportOptions(nonDurableBroker);
+configuration.UseTransport(new NonDurableTransport(transportOpts));
 configuration.UsePersistence<LearningPersistence>();
 // The learning saga persister serializes saga data with System.Text.Json; provide source-generated metadata for AOT.
 configuration.GetSettings().Set("LearningSagaPersistence.SerializerOptions", new JsonSerializerOptions
