@@ -10,4 +10,5 @@
     <Project Path="NServiceBus.Transport.NonDurable.TransportTests/NServiceBus.Transport.NonDurable.TransportTests.csproj" />
   </Folder>
   <Project Path="NServiceBus.Transport.NonDurable/NServiceBus.Transport.NonDurable.csproj" />
+  <Project Path="TrimmedEndpoint/TrimmedEndpoint.csproj" />
 </Solution>
