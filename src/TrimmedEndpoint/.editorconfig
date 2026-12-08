@@ -1,0 +1,25 @@
+[*.cs]
+
+# ConfigureAwait
+dotnet_diagnostic.CA2007.severity = none
+
+# Declare types in namespaces
+dotnet_diagnostic.CA1050.severity = none
+
+# Non-constant fields should not be visible
+dotnet_diagnostic.CA2211.severity = none
+
+# Application types can be made internal
+dotnet_diagnostic.CA1515.severity = none
+
+# Verify members not null
+dotnet_diagnostic.CA1062.severity = none
+
+# Synchronous console writers
+dotnet_diagnostic.CA1849.severity = none
+
+# Catching generic Exception
+dotnet_diagnostic.CA1031.severity = none
+
+# Get strings from resources
+dotnet_diagnostic.CA1303.severity = none
