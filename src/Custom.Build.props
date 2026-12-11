@@ -1,7 +1,7 @@
 <Project>
 
   <PropertyGroup>
-    <AnalysisLevel>10.0-all</AnalysisLevel>
+    <AnalysisLevel>10</AnalysisLevel>
   </PropertyGroup>
 
   <PropertyGroup>
