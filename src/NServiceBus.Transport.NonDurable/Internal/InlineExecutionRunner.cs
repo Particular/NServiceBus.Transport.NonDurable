@@ -104,6 +104,8 @@ sealed class InlineExecutionRunner(
             }
             else
             {
+                // Core 10 makes the incoming message span a child of this Activity. Core 11 uses Activity.Current
+                // instead. Remove this line when updating to Core 11, see When_updating_to_core_11.
                 contextBag.Set(transportActivity!);
             }
         }
