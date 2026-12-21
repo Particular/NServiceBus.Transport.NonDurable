@@ -7,6 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- Project-local so the property does not flow to referenced projects. -->
     <PublishTrimmed>true</PublishTrimmed>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
   </PropertyGroup>
 
   <!-- Set by the AOT validation test via -p:RunAotValidation=true; stays project-local so it does not flow to the analyzer project. -->
@@ -16,6 +17,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\NServiceBus.Transport.NonDurable\NServiceBus.Transport.NonDurable.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(RunAotValidation)' != 'true'">
+    <TrimmerRootAssembly Include="NServiceBus.Transport.NonDurable" />
   </ItemGroup>
 
   <ItemGroup>
