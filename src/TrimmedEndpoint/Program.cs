@@ -9,6 +9,8 @@ using NServiceBus.Pipeline;
 
 using NServiceBus.Configuration.AdvancedExtensibility;
 
+using var temporaryStorage = new TemporaryStorage();
+
 var configuration = new EndpointConfiguration("TrimmedEndpoint");
 string? startupDiagnostics = null;
 configuration.CustomDiagnosticsWriter((diagnostics, _) =>
@@ -25,7 +27,7 @@ var brokerOpts = new NonDurableBrokerOptions();
 await using var nonDurableBroker = new NonDurableBroker(brokerOpts);
 var transportOpts = new NonDurableTransportOptions(nonDurableBroker);
 configuration.UseTransport(new NonDurableTransport(transportOpts));
-configuration.UsePersistence<LearningPersistence>();
+configuration.UsePersistence<LearningPersistence>().SagaStorageDirectory(Path.Combine(temporaryStorage.Path, "sagas"));
 // The learning saga persister serializes saga data with System.Text.Json; provide source-generated metadata for AOT.
 configuration.GetSettings().Set("LearningSagaPersistence.SerializerOptions", new JsonSerializerOptions
 {
