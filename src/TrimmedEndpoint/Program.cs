@@ -89,6 +89,9 @@ catch (Exception ex)
 
 await host.StopAsync();
 
+var publishSubscribeVerified = await PublishSubscribeScenario.Run();
+var inlineExecutionVerified = await InlineExecutionScenario.Run();
+
 var startupDiagnosticsVerified = false;
 if (startupDiagnostics is not null)
 {
@@ -136,6 +139,18 @@ if (!ReplacesIncomingMessageInstance.Replaced || !MyHandler.ReceivedReplacedInst
 {
     Console.Error.WriteLine($"IncomingReplaced={ReplacesIncomingMessageInstance.Replaced} HandlerReceivedReplacedInstance={MyHandler.ReceivedReplacedInstance} OutgoingReplaced={ReplacesOutgoingMessage.Replaced}");
     return 6;
+}
+
+if (!publishSubscribeVerified)
+{
+    Console.Error.WriteLine("The published event did not reach the interface subscriber.");
+    return 7;
+}
+
+if (!inlineExecutionVerified)
+{
+    Console.Error.WriteLine("The local send did not execute the handler inline.");
+    return 8;
 }
 
 Console.WriteLine("TRIM-VALIDATION-SUCCESS");
